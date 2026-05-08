@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0a2e">
+<meta name="description" content="WorshipSlides - App para equipo de alabanza">
+<title>WorshipSlides ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;600;700&family=Raleway:wght@300;400;600;700&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #0d0618;
+  --bg-card: #1a0d2e;
+  --bg-panel: #140922;
+  --bg-glass: rgba(255,255,255,0.04);
+  --bg-glass-hover: rgba(255,255,255,0.08);
+  --accent-gold: #f5c842;
+  --accent-rose: #e8607a;
+  --accent-purple: #9b6dff;
+  --accent-teal: #4dd9c0;
+  --text-primary: #f0eaf8;
+  --text-secondary: #9b8ab5;
+  --text-muted: #5a4d72;
+  --border: rgba(155,109,255,0.15);
+  --border-bright: rgba(155,109,255,0.4);
+  --shadow-glow: 0 0 40px rgba(155,109,255,0.15);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg-deep);color:var(--text-primary);min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse 80% 60% at 20% 0%,rgba(155,109,255,0.12) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 100%,rgba(232,96,122,0.08) 0%,transparent 60%);}
+
+/* HEADER */
+#app-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:rgba(13,6,24,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Cinzel',serif;font-size:1.3rem;font-weight:600;color:var(--accent-gold);letter-spacing:0.05em;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-rose));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 16px rgba(155,109,255,0.4);}
+.logo-sub{font-family:'Nunito',sans-serif;font-size:0.62rem;color:var(--text-muted);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-top:-4px;}
+#nav-tabs{display:flex;gap:3px;background:rgba(255,255,255,0.04);border-radius:11px;padding:4px;border:1px solid var(--border);}
+.nav-btn{padding:7px 15px;border:none;background:transparent;color:var(--text-secondary);font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;border-radius:8px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:5px;}
+.nav-btn:hover{background:var(--bg-glass-hover);color:var(--text-primary);}
+.nav-btn.active{background:linear-gradient(135deg,var(--accent-purple),#7b4fd4);color:white;box-shadow:0 4px 16px rgba(155,109,255,0.35);}
+
+/* LAYOUT */
+#app-main{display:flex;height:calc(100vh - 63px);}
+#sidebar{width:272px;flex-shrink:0;background:var(--bg-panel);border-right:1px solid var(--border);overflow-y:auto;overflow-x:hidden;padding:18px 14px;display:flex;flex-direction:column;gap:18px;}
+#content-area{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;gap:18px;}
+
+/* VIEWS */
+.view{display:none;}
+.view.active{display:flex;flex-direction:column;gap:18px;}
+
+/* PANELS */
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-card);}
+.panel-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:var(--accent-gold);margin-bottom:13px;display:flex;align-items:center;gap:7px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border:none;border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;transition:var(--transition);}
+.btn-primary{background:linear-gradient(135deg,var(--accent-purple),#7b4fd4);color:white;box-shadow:0 4px 16px rgba(155,109,255,0.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(155,109,255,0.45);}
+.btn-gold{background:linear-gradient(135deg,var(--accent-gold),#e8a820);color:#1a0a2e;}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,200,66,0.35);}
+.btn-teal{background:linear-gradient(135deg,var(--accent-teal),#2db8a0);color:#0d1a17;}
+.btn-teal:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(77,217,192,0.35);}
+.btn-rose{background:linear-gradient(135deg,var(--accent-rose),#c84060);color:white;}
+.btn-rose:hover{transform:translateY(-1px);}
+.btn-ghost{background:transparent;border:1px solid var(--border-bright);color:var(--text-secondary);}
+.btn-ghost:hover{background:var(--bg-glass-hover);color:var(--text-primary);}
+.btn-sm{padding:5px 11px;font-size:0.77rem;}
+.btn-icon{padding:7px;}
+
+/* FORM */
+.label{font-size:0.77rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;display:block;}
+input[type="text"],input[type="search"],input[type="number"],select,textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:'Nunito',sans-serif;font-size:0.88rem;padding:9px 13px;transition:var(--transition);outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent-purple);background:rgba(155,109,255,0.08);box-shadow:0 0 0 3px rgba(155,109,255,0.1);}
+input[type="color"]{width:40px;height:34px;padding:3px;border-radius:8px;cursor:pointer;}
+select option{background:#1a0d2e;}
+textarea{resize:vertical;min-height:220px;line-height:1.7;}
+input[type="range"]{-webkit-appearance:none;width:100%;height:4px;padding:0;background:var(--border);border-radius:99px;border:none;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:var(--accent-purple);border-radius:50%;cursor:pointer;box-shadow:0 0 8px rgba(155,109,255,0.5);}
+input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent-purple);}
+
+/* SEARCH */
+.search-wrap{position:relative;}
+.search-wrap input{padding-left:34px;}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.88rem;pointer-events:none;}
+
+/* SONG ITEMS */
+.song-item{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-glass);cursor:pointer;transition:var(--transition);margin-bottom:7px;}
+.song-item:hover{background:var(--bg-glass-hover);border-color:var(--accent-purple);transform:translateX(2px);}
+.song-name{font-weight:700;font-size:0.88rem;}
+.song-meta{font-size:0.73rem;color:var(--text-muted);margin-top:2px;}
+.song-actions{display:flex;gap:3px;opacity:0;transition:var(--transition);}
+.song-item:hover .song-actions{opacity:1;}
+
+/* SLIDE PREVIEW */
+.slides-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.slide-thumb{position:relative;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;border:2px solid var(--border);cursor:pointer;transition:var(--transition);background:#0a0015;flex-shrink:0;}
+.slide-thumb:hover{border-color:var(--accent-purple);transform:scale(1.02);box-shadow:0 8px 32px rgba(155,109,255,0.2);}
+.slide-thumb img.bg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.slide-thumb .overlay-div{position:absolute;inset:0;}
+.slide-thumb .slide-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;pointer-events:none;}
+.slide-number{position:absolute;top:5px;left:7px;background:rgba(0,0,0,0.65);color:white;font-size:0.62rem;font-weight:700;padding:2px 7px;border-radius:99px;font-family:'Josefin Sans',sans-serif;}
+.slide-drag-handle{position:absolute;top:5px;right:5px;background:rgba(0,0,0,0.5);border-radius:6px;padding:2px 5px;cursor:grab;opacity:0;transition:var(--transition);color:white;font-size:0.72rem;}
+.slide-thumb:hover .slide-drag-handle{opacity:1;}
+
+/* BACKGROUNDS */
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px;}
+.bg-thumb{aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;border:2px solid var(--border);cursor:pointer;transition:var(--transition);position:relative;background:#0a0015;}
+.bg-thumb img{width:100%;height:100%;object-fit:cover;}
+.bg-thumb:hover{border-color:var(--accent-purple);}
+.bg-thumb.active-bg{border-color:var(--accent-gold);box-shadow:0 0 12px rgba(245,200,66,0.3);}
+.bg-thumb .fav-btn{position:absolute;top:3px;right:3px;background:rgba(0,0,0,0.6);border:none;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.65rem;color:var(--text-muted);transition:var(--transition);opacity:0;}
+.bg-thumb:hover .fav-btn{opacity:1;}
+.bg-thumb .fav-btn.active{color:var(--accent-gold);opacity:1;}
+.bg-thumb .del-btn{position:absolute;top:3px;left:3px;background:rgba(0,0,0,0.6);border:none;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.62rem;color:#ff6b6b;transition:var(--transition);opacity:0;}
+.bg-thumb:hover .del-btn{opacity:1;}
+.bg-tag{position:absolute;bottom:3px;left:3px;right:3px;font-size:0.58rem;color:white;background:rgba(0,0,0,0.65);padding:2px 5px;border-radius:4px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+/* PRESETS */
+.preset-item{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-glass);cursor:pointer;transition:var(--transition);margin-bottom:7px;gap:9px;}
+.preset-item:hover{background:var(--bg-glass-hover);border-color:var(--accent-teal);}
+.preset-name{font-weight:700;font-size:0.84rem;}
+.preset-preview{font-size:0.7rem;color:var(--text-muted);margin-top:2px;}
+
+/* FORMAT */
+.format-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:9px;}
+.format-group{display:flex;flex-direction:column;gap:5px;}
+.toggle-btn{padding:6px 11px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--text-secondary);font-size:0.84rem;cursor:pointer;transition:var(--transition);font-family:'Nunito',sans-serif;font-weight:700;}
+.toggle-btn.active{background:rgba(155,109,255,0.2);border-color:var(--accent-purple);color:var(--text-primary);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:var(--transition);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:20px;padding:26px;width:min(460px,92vw);box-shadow:var(--shadow-glow),var(--shadow-card);transform:translateY(20px) scale(0.97);transition:var(--transition);}
+.modal-overlay.open .modal{transform:none;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--accent-gold);margin-bottom:18px;}
+.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,var(--accent-purple),#7b4fd4);color:white;padding:11px 22px;border-radius:99px;font-weight:700;font-size:0.86rem;box-shadow:0 8px 32px rgba(155,109,255,0.4);z-index:2000;opacity:0;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:99px;}
+
+/* CHIP */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:99px;font-size:0.7rem;font-weight:700;background:rgba(155,109,255,0.15);border:1px solid rgba(155,109,255,0.3);color:var(--accent-purple);}
+.chip.gold{background:rgba(245,200,66,0.1);border-color:rgba(245,200,66,0.3);color:var(--accent-gold);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:6px 0;}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:36px 18px;color:var(--text-muted);}
+.empty-state .icon{font-size:2.2rem;margin-bottom:10px;display:block;}
+.empty-state p{font-size:0.88rem;line-height:1.6;}
+
+/* SECTION TABS */
+.section-tabs{display:flex;gap:3px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.section-tab{padding:7px 13px;background:transparent;border:none;color:var(--text-muted);font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--transition);text-transform:uppercase;letter-spacing:0.06em;}
+.section-tab.active{color:var(--accent-purple);border-bottom-color:var(--accent-purple);}
+.section-tab:hover{color:var(--text-primary);}
+
+/* ACTION BAR */
+.action-bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);}
+
+/* EDITOR */
+#song-editor{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.97rem;line-height:1.8;padding:15px 18px;min-height:260px;resize:vertical;font-family:'Nunito',sans-serif;width:100%;transition:var(--transition);}
+#song-editor:focus{border-color:var(--accent-purple);background:rgba(155,109,255,0.05);}
+
+/* EDITOR GRID */
+#editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+@media(max-width:900px){#editor-grid{grid-template-columns:1fr;}}
+
+/* DROP ZONE */
+.drop-zone{border:2px dashed var(--border-bright);border-radius:var(--radius);padding:28px 18px;text-align:center;cursor:pointer;transition:var(--transition);color:var(--text-muted);}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent-purple);background:rgba(155,109,255,0.06);color:var(--text-primary);}
+.drop-zone .dz-icon{font-size:1.9rem;margin-bottom:9px;display:block;}
+
+/* LIBRARY GRID */
+.songs-library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:13px;}
+.song-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:var(--transition);cursor:pointer;position:relative;}
+.song-card:hover{border-color:var(--accent-purple);transform:translateY(-2px);box-shadow:var(--shadow-glow);}
+.song-card-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:5px;}
+.song-card-preview{font-size:0.78rem;color:var(--text-muted);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;}
+.song-card-footer{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap;}
+.song-card-actions{position:absolute;top:13px;right:13px;display:flex;gap:3px;opacity:0;transition:var(--transition);}
+.song-card:hover .song-card-actions{opacity:1;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.fade-in{animation:fadeIn 0.3s ease forwards;}
+
+/* QUICK RESULTS POPUP */
+#quick-results{position:absolute;top:calc(100% + 4px);left:0;z-index:200;background:var(--bg-card);border:1px solid var(--border-bright);border-radius:var(--radius-sm);width:100%;max-height:200px;overflow-y:auto;padding:6px;box-shadow:var(--shadow-card);}
+.qr-wrap{position:relative;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="app-header">
+  <div class="logo">
+    <div class="logo-icon">♪</div>
+    <div>WorshipSlides<span class="logo-sub">Equipo de Alabanza</span></div>
+  </div>
+  <nav id="nav-tabs">
+    <button class="nav-btn active" onclick="switchView('editor')" data-view="editor">✏️ Editor</button>
+    <button class="nav-btn" onclick="switchView('library')" data-view="library">🎵 Canciones</button>
+    <button class="nav-btn" onclick="switchView('backgrounds')" data-view="backgrounds">🖼️ Fondos</button>
+    <button class="nav-btn" onclick="switchView('presets')" data-view="presets">⚡ Presets</button>
+  </nav>
+</header>
+
+<main id="app-main">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div>
+      <div class="panel-title">🎶 Canción activa</div>
+      <div id="active-song-display" style="font-size:0.84rem;color:var(--text-muted);font-style:italic;">Sin canción</div>
+      <div style="display:flex;gap:7px;margin-top:8px;">
+        <button class="btn btn-sm btn-primary" onclick="openSaveModal()">💾 Guardar</button>
+        <button class="btn btn-sm btn-ghost" onclick="newSong()">+ Nueva</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <!-- FORMAT -->
+    <div>
+      <div class="panel-title">🎨 Formato</div>
+      <div class="format-group" style="margin-bottom:9px;">
+        <label class="label">Tipografía</label>
+        <select id="sel-font" onchange="applyFormat()">
+          <optgroup label="— Recomendadas —">
+            <option value="Cinzel">Cinzel (clásica)</option>
+            <option value="Playfair Display">Playfair Display</option>
+            <option value="Cormorant Garamond">Cormorant Garamond</option>
+            <option value="Lora">Lora (legible)</option>
+            <option value="Josefin Sans">Josefin Sans</option>
+            <option value="Raleway" selected>Raleway</option>
+            <option value="Montserrat">Montserrat</option>
+            <option value="Poppins">Poppins</option>
+            <option value="Dancing Script">Dancing Script</option>
+          </optgroup>
+          <optgroup label="— Google Fonts —">
+            <option value="__custom__">✏️ Escribir fuente…</option>
+          </optgroup>
+        </select>
+        <input type="text" id="custom-font-input" placeholder="Ej: Roboto Slab" style="display:none;margin-top:5px;" oninput="applyCustomFont()">
+      </div>
+      <div class="format-row">
+        <div class="format-group" style="width:76px;">
+          <label class="label">Tamaño</label>
+          <input type="number" id="sel-size" value="48" min="12" max="120" onchange="applyFormat()">
+        </div>
+        <div class="format-group" style="flex:1;">
+          <label class="label">Peso</label>
+          <select id="sel-weight" onchange="applyFormat()">
+            <option value="300">Ligera</option>
+            <option value="400">Normal</option>
+            <option value="600">Semi</option>
+            <option value="700" selected>Negrita</option>
+          </select>
+        </div>
+      </div>
+      <div class="format-row" style="margin-top:7px;">
+        <button class="toggle-btn" id="btn-italic" onclick="toggleStyle('italic')" style="font-style:italic;">I</button>
+        <button class="toggle-btn active" id="btn-bold" onclick="toggleStyle('bold')" style="font-weight:800;">B</button>
+        <div class="format-group" style="flex:1;">
+          <label class="label" style="margin-bottom:3px;">Interlineado</label>
+          <input type="number" id="sel-lh" value="1.5" min="1" max="3" step="0.1" onchange="applyFormat()" style="height:32px;padding:4px 9px;">
+        </div>
+      </div>
+      <div class="format-row" style="margin-top:7px;">
+        <div class="format-group">
+          <label class="label">Color texto</label>
+          <input type="color" id="sel-color" value="#ffffff" onchange="applyFormat()">
+        </div>
+        <div class="format-group" style="flex:1;">
+          <label class="label">Alineación</label>
+          <select id="sel-align" onchange="applyFormat()">
+            <option value="center" selected>Centro</option>
+            <option value="left">Izquierda</option>
+            <option value="right">Derecha</option>
+          </select>
+        </div>
+      </div>
+      <div class="format-group" style="margin-top:8px;">
+        <label class="label">Margen: <span id="lbl-padding">60</span>px</label>
+        <input type="range" id="sel-padding" min="10" max="150" value="60" oninput="document.getElementById('lbl-padding').textContent=this.value;applyFormat()">
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <!-- SHADOW -->
+    <div>
+      <div class="panel-title">✨ Sombra del texto</div>
+      <div class="format-row">
+        <div class="format-group">
+          <label class="label">Color</label>
+          <input type="color" id="shadow-color" value="#000000" onchange="applyFormat()">
+        </div>
+        <div class="format-group" style="width:68px;">
+          <label class="label">Opac.%</label>
+          <input type="number" id="shadow-opacity" value="70" min="0" max="100" onchange="applyFormat()" style="height:34px;padding:4px 8px;">
+        </div>
+      </div>
+      <div class="format-group" style="margin-top:7px;">
+        <label class="label">Desenfoque: <span id="lbl-shadow-blur">12</span>px</label>
+        <input type="range" id="shadow-blur" min="0" max="40" value="12" oninput="document.getElementById('lbl-shadow-blur').textContent=this.value;applyFormat()">
+      </div>
+      <div class="format-group" style="margin-top:7px;">
+        <label class="label">Desplaz.: <span id="lbl-shadow-offset">2</span>px</label>
+        <input type="range" id="shadow-offset" min="0" max="20" value="2" oninput="document.getElementById('lbl-shadow-offset').textContent=this.value;applyFormat()">
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <!-- BG -->
+    <div>
+      <div class="panel-title">🌫️ Fondo</div>
+      <div class="format-group">
+        <label class="label">Opacidad imagen: <span id="lbl-opacity">100</span>%</label>
+        <input type="range" id="sel-opacity" min="0" max="100" value="100" oninput="document.getElementById('lbl-opacity').textContent=this.value;applyFormat()">
+      </div>
+      <div class="format-group" style="margin-top:7px;">
+        <label class="label">Color overlay</label>
+        <div style="display:flex;gap:7px;align-items:center;">
+          <input type="color" id="overlay-color" value="#000000" onchange="applyFormat()" style="flex:0 0 38px;">
+          <div style="flex:1;">
+            <label class="label" style="font-size:0.7rem;margin-bottom:2px;">Intensidad: <span id="lbl-overlay">0</span>%</label>
+            <input type="range" id="overlay-intensity" min="0" max="90" value="0" oninput="document.getElementById('lbl-overlay').textContent=this.value;applyFormat()">
+          </div>
+        </div>
+      </div>
+      <div class="format-group" style="margin-top:8px;">
+        <label class="label">Fondo activo</label>
+        <div id="active-bg-thumb" style="aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#0a0015;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.73rem;">Sin fondo</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <!-- WATERMARK -->
+    <div>
+      <div class="panel-title">🔖 Marca de agua</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="chk-watermark" onchange="applyFormat()">
+        <label style="font-size:0.8rem;color:var(--text-secondary);cursor:pointer;" for="chk-watermark">Mostrar título de canción</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <section id="content-area">
+
+    <!-- EDITOR VIEW -->
+    <div id="view-editor" class="view active">
+      <div class="action-bar">
+        <div class="qr-wrap" style="flex:1;max-width:250px;">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="quick-search" placeholder="Buscar canción…" oninput="quickSearch(this.value)" autocomplete="off">
+          </div>
+          <div id="quick-results" style="display:none;"></div>
+        </div>
+        <button class="btn btn-primary" onclick="openSaveModal()">💾 Guardar</button>
+        <button class="btn btn-ghost" onclick="newSong()">+ Nueva</button>
+        <button class="btn btn-teal" onclick="openPresentation()">📺 Presentar</button>
+        <button class="btn btn-gold" onclick="downloadAll('png')">⬇ ZIP PNG</button>
+        <button class="btn btn-gold btn-sm" onclick="downloadAll('jpg')">⬇ ZIP JPG</button>
+      </div>
+      <div id="editor-grid">
+        <div class="panel">
+          <div class="panel-title">📝 Letra <span style="color:var(--text-muted);font-family:'Nunito';font-size:0.7rem;font-weight:400;margin-left:5px;">(línea vacía = nueva diapositiva)</span></div>
+          <textarea id="song-editor" placeholder="Escribe aquí la letra…&#10;&#10;Cada bloque separado por una línea vacía será una diapositiva.&#10;&#10;Ejemplo:&#10;Santo, Santo, Santo&#10;Es el Señor Dios&#10;&#10;Gloria en las alturas&#10;Y paz en la tierra" oninput="onEditorInput()"></textarea>
+          <div style="display:flex;gap:7px;margin-top:10px;align-items:center;">
+            <button class="btn btn-sm btn-ghost" onclick="insertBlankLine()">+ Separar diapositiva</button>
+            <span style="margin-left:auto;font-size:0.73rem;color:var(--text-muted);" id="slide-count-label">0 diapositivas</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">👁️ Preview en vivo</div>
+          <div id="slides-preview" class="slides-grid"></div>
+          <div id="slides-empty" class="empty-state">
+            <span class="icon">🎵</span>
+            <p>Escribe la letra a la izquierda para ver las diapositivas aquí.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIBRARY VIEW -->
+    <div id="view-library" class="view">
+      <div class="action-bar">
+        <div class="search-wrap" style="flex:1;max-width:300px;">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="library-search" placeholder="Buscar por título o letra…" oninput="filterLibrary(this.value)">
+        </div>
+        <span id="library-count" style="color:var(--text-muted);font-size:0.8rem;"></span>
+      </div>
+      <div id="library-grid" class="songs-library-grid"></div>
+      <div id="library-empty" class="empty-state" style="display:none;">
+        <span class="icon">🎵</span>
+        <p>No hay canciones guardadas aún.<br>Escribe una en el editor y guárdala.</p>
+      </div>
+    </div>
+
+    <!-- BACKGROUNDS VIEW -->
+    <div id="view-backgrounds" class="view">
+      <div class="action-bar">
+        <div class="section-tabs" style="border:none;margin:0;flex:1;">
+          <button class="section-tab active" onclick="filterBgs('all',this)">Todos</button>
+          <button class="section-tab" onclick="filterBgs('fav',this)">⭐ Favoritos</button>
+        </div>
+        <label class="btn btn-primary" style="cursor:pointer;">
+          📁 Subir imágenes
+          <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadBgs(this)">
+        </label>
+      </div>
+      <div class="drop-zone" id="bg-drop-zone" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropBgs(event)">
+        <span class="dz-icon">🖼️</span>
+        <p style="font-size:0.86rem;">Arrastra imágenes aquí o usa el botón de arriba</p>
+        <p style="font-size:0.73rem;color:var(--text-muted);margin-top:3px;">JPG, PNG, WEBP — sin límite</p>
+        <p style="font-size:0.7rem;color:var(--text-muted);margin-top:3px;">Doble clic en una imagen para agregarle etiqueta</p>
+      </div>
+      <div id="bg-grid-container" class="bg-grid"></div>
+      <div id="bg-empty" class="empty-state" style="display:none;">
+        <span class="icon">🌄</span>
+        <p>No hay fondos guardados.<br>Sube imágenes para empezar.</p>
+      </div>
+    </div>
+
+    <!-- PRESETS VIEW -->
+    <div id="view-presets" class="view">
+      <div class="action-bar">
+        <span style="font-family:'Playfair Display';font-size:0.95rem;font-weight:700;color:var(--accent-gold);">⚡ Presets guardados</span>
+        <button class="btn btn-primary" onclick="saveCurrentPreset()">+ Guardar preset actual</button>
+      </div>
+      <div class="panel">
+        <p style="font-size:0.81rem;color:var(--text-muted);margin-bottom:14px;">Los presets guardan toda la configuración de formato actual. Haz clic en uno para aplicarlo.</p>
+        <div id="presets-list"></div>
+        <div id="presets-empty" class="empty-state" style="display:none;">
+          <span class="icon">⚡</span>
+          <p>Aún no tienes presets guardados.<br>Configura el formato y guárdalo aquí.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="save-modal">
+  <div class="modal">
+    <div class="modal-title">💾 Guardar canción</div>
+    <div class="format-group">
+      <label class="label">Título de la canción</label>
+      <input type="text" id="save-title" placeholder="Ej: Santo, Santo, Santo" onkeydown="if(event.key==='Enter')saveSong()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('save-modal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSong()">Guardar ✦</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="preset-modal">
+  <div class="modal">
+    <div class="modal-title">⚡ Guardar preset</div>
+    <div class="format-group">
+      <label class="label">Nombre del preset</label>
+      <input type="text" id="preset-name-input" placeholder="Ej: Fondo oscuro elegante" onkeydown="if(event.key==='Enter')confirmSavePreset()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('preset-modal')">Cancelar</button>
+      <button class="btn btn-teal" onclick="confirmSavePreset()">Guardar ✦</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tag-modal">
+  <div class="modal">
+    <div class="modal-title">🏷️ Etiquetar fondo</div>
+    <div class="format-group">
+      <label class="label">Etiqueta / nombre</label>
+      <input type="text" id="tag-input" placeholder="Ej: Atardecer, Oscuro, Naturaleza…" onkeydown="if(event.key==='Enter')confirmTag()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('tag-modal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmTag()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<canvas id="export-canvas" style="display:none;" width="1920" height="1080"></canvas>
+
+<script>
+// ══ STATE ══
+let state = {
+  currentSong: null,
+  songs: [],
+  backgrounds: [],
+  activeBgId: null,
+  presets: [],
+  dragSrcIndex: null,
+  format: {
+    font:'Raleway', size:48, weight:'700', italic:false, lineHeight:1.5,
+    color:'#ffffff', align:'center', padding:60,
+    shadowColor:'#000000', shadowOpacity:70, shadowBlur:12, shadowOffset:2,
+    bgOpacity:100, overlayColor:'#000000', overlayIntensity:0, watermark:false
+  }
+};
+
+// ══ PERSIST ══
+function save() {
+  try {
+    localStorage.setItem('ws_songs', JSON.stringify(state.songs));
+    localStorage.setItem('ws_presets', JSON.stringify(state.presets));
+    localStorage.setItem('ws_bgs_meta', JSON.stringify(state.backgrounds.map(b=>({id:b.id,name:b.name,fav:b.fav,tag:b.tag}))));
+    state.backgrounds.forEach(b=>{ try{localStorage.setItem('ws_bg_'+b.id,b.dataUrl);}catch(e){} });
+    localStorage.setItem('ws_activeBg', state.activeBgId||'');
+    localStorage.setItem('ws_format', JSON.stringify(state.format));
+  } catch(e) { console.warn(e); }
+}
+
+function load() {
+  try {
+    state.songs = JSON.parse(localStorage.getItem('ws_songs')||'[]');
+    state.presets = JSON.parse(localStorage.getItem('ws_presets')||'[]');
+    state.format = Object.assign({}, state.format, JSON.parse(localStorage.getItem('ws_format')||'{}'));
+    const meta = JSON.parse(localStorage.getItem('ws_bgs_meta')||'[]');
+    state.backgrounds = meta.map(m=>({...m, dataUrl:localStorage.getItem('ws_bg_'+m.id)||''})).filter(b=>b.dataUrl);
+    state.activeBgId = localStorage.getItem('ws_activeBg')||null;
+  } catch(e) {}
+}
+
+// ══ VIEWS ══
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelector('[data-view="'+name+'"]').classList.add('active');
+  if(name==='library')renderLibrary();
+  if(name==='backgrounds')renderBgs();
+  if(name==='presets')renderPresets();
+}
+
+// ══ FORMAT ══
+function applyFormat() {
+  const f = state.format;
+  const fontSel = document.getElementById('sel-font').value;
+  if(fontSel==='__custom__') {
+    document.getElementById('custom-font-input').style.display='block';
+    f.font = document.getElementById('custom-font-input').value||'Raleway';
+  } else {
+    document.getElementById('custom-font-input').style.display='none';
+    f.font = fontSel;
+  }
+  f.size = parseInt(document.getElementById('sel-size').value)||48;
+  f.weight = document.getElementById('sel-weight').value;
+  f.lineHeight = parseFloat(document.getElementById('sel-lh').value)||1.5;
+  f.color = document.getElementById('sel-color').value;
+  f.align = document.getElementById('sel-align').value;
+  f.padding = parseInt(document.getElementById('sel-padding').value)||60;
+  f.shadowColor = document.getElementById('shadow-color').value;
+  f.shadowOpacity = parseInt(document.getElementById('shadow-opacity').value)||70;
+  f.shadowBlur = parseInt(document.getElementById('shadow-blur').value)||12;
+  f.shadowOffset = parseInt(document.getElementById('shadow-offset').value)||2;
+  f.bgOpacity = parseInt(document.getElementById('sel-opacity').value);
+  f.overlayColor = document.getElementById('overlay-color').value;
+  f.overlayIntensity = parseInt(document.getElementById('overlay-intensity').value);
+  f.watermark = document.getElementById('chk-watermark').checked;
+  renderSlides();
+  save();
+}
+
+function applyCustomFont() {
+  const val = document.getElementById('custom-font-input').value.trim();
+  if(!val) return;
+  const existing = document.getElementById('gf-custom');
+  if(existing) existing.remove();
+  const link = document.createElement('link');
+  link.id='gf-custom'; link.rel='stylesheet';
+  link.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(val)}:wght@300;400;600;700&display=swap`;
+  document.head.appendChild(link);
+  state.format.font = val;
+  renderSlides();
+}
+
+function loadFormatToUI() {
+  const f = state.format;
+  const sel = document.getElementById('sel-font');
+  // check if font is in options
+  const known = ['Cinzel','Playfair Display','Cormorant Garamond','Lora','Josefin Sans','Raleway','Montserrat','Poppins','Dancing Script'];
+  sel.value = known.includes(f.font) ? f.font : '__custom__';
+  if(!known.includes(f.font)) {
+    document.getElementById('custom-font-input').style.display='block';
+    document.getElementById('custom-font-input').value = f.font;
+  }
+  document.getElementById('sel-size').value = f.size;
+  document.getElementById('sel-weight').value = f.weight;
+  document.getElementById('sel-lh').value = f.lineHeight;
+  document.getElementById('sel-color').value = f.color;
+  document.getElementById('sel-align').value = f.align;
+  document.getElementById('sel-padding').value = f.padding;
+  document.getElementById('lbl-padding').textContent = f.padding;
+  document.getElementById('shadow-color').value = f.shadowColor;
+  document.getElementById('shadow-opacity').value = f.shadowOpacity;
+  document.getElementById('shadow-blur').value = f.shadowBlur;
+  document.getElementById('lbl-shadow-blur').textContent = f.shadowBlur;
+  document.getElementById('shadow-offset').value = f.shadowOffset;
+  document.getElementById('lbl-shadow-offset').textContent = f.shadowOffset;
+  document.getElementById('sel-opacity').value = f.bgOpacity;
+  document.getElementById('lbl-opacity').textContent = f.bgOpacity;
+  document.getElementById('overlay-color').value = f.overlayColor;
+  document.getElementById('overlay-intensity').value = f.overlayIntensity;
+  document.getElementById('lbl-overlay').textContent = f.overlayIntensity;
+  document.getElementById('chk-watermark').checked = f.watermark;
+  document.getElementById('btn-italic').classList.toggle('active', f.italic);
+  document.getElementById('btn-bold').classList.toggle('active', f.weight==='700'||f.weight==='800');
+}
+
+function toggleStyle(s) {
+  if(s==='italic'){state.format.italic=!state.format.italic;document.getElementById('btn-italic').classList.toggle('active',state.format.italic);}
+  if(s==='bold'){const b=state.format.weight==='700';state.format.weight=b?'400':'700';document.getElementById('sel-weight').value=state.format.weight;document.getElementById('btn-bold').classList.toggle('active',!b);}
+  renderSlides();save();
+}
+
+// ══ EDITOR ══
+function onEditorInput(){renderSlides();}
+function getSlides(){
+  return document.getElementById('song-editor').value.split(/\n[ \t]*\n/).map(b=>b.trim()).filter(b=>b.length>0);
+}
+function insertBlankLine(){
+  const ta=document.getElementById('song-editor');
+  const p=ta.selectionStart;
+  ta.value=ta.value.substring(0,p)+'\n\n'+ta.value.substring(p);
+  ta.selectionStart=ta.selectionEnd=p+2;ta.focus();renderSlides();
+}
+function newSong(){
+  if(document.getElementById('song-editor').value.trim()&&!confirm('¿Descartar la letra actual?'))return;
+  document.getElementById('song-editor').value='';
+  state.currentSong=null;
+  document.getElementById('active-song-display').textContent='Sin canción';
+  document.getElementById('active-song-display').style.color='var(--text-muted)';
+  renderSlides();
+}
+
+// ══ RENDER SLIDES ══
+function hexToRgb(hex){
+  const r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r?`${parseInt(r[1],16)},${parseInt(r[2],16)},${parseInt(r[3],16)}`:null;
+}
+function buildShadowCSS(f){
+  const rgb=hexToRgb(f.shadowColor);
+  const a=(f.shadowOpacity/100).toFixed(2);
+  return rgb?`${f.shadowOffset}px ${f.shadowOffset}px ${f.shadowBlur}px rgba(${rgb},${a}),0 0 ${f.shadowBlur*1.5}px rgba(${rgb},${(a*0.4).toFixed(2)})`:'none';
+}
+
+function renderSlides(){
+  const slides=getSlides();
+  const container=document.getElementById('slides-preview');
+  const empty=document.getElementById('slides-empty');
+  document.getElementById('slide-count-label').textContent=slides.length+' diapositiva'+(slides.length!==1?'s':'');
+  if(!slides.length){container.innerHTML='';container.style.display='none';empty.style.display='block';updateActiveBgThumb();return;}
+  container.style.display='';empty.style.display='none';
+  container.innerHTML='';
+  const activeBg=state.backgrounds.find(b=>b.id===state.activeBgId);
+  const f=state.format;
+  const shadowCSS=buildShadowCSS(f);
+  slides.forEach((text,i)=>{
+    const thumb=document.createElement('div');
+    thumb.className='slide-thumb';thumb.draggable=true;thumb.dataset.index=i;
+    if(activeBg){
+      const img=document.createElement('img');img.src=activeBg.dataUrl;img.className='bg';
+      img.style.opacity=f.bgOpacity/100;thumb.appendChild(img);
+    } else {
+      thumb.style.background='linear-gradient(135deg,#0a0020,#180040)';
+    }
+    if(f.overlayIntensity>0){
+      const ov=document.createElement('div');ov.className='overlay-div';
+      const rgb=hexToRgb(f.overlayColor);
+      if(rgb)ov.style.background=`rgba(${rgb},${f.overlayIntensity/100})`;
+      thumb.appendChild(ov);
+    }
+    const td=document.createElement('div');td.className='slide-text';
+    td.style.padding=(f.padding*0.11)+'px';
+    td.style.fontFamily=`'${f.font}',serif`;
+    td.style.fontSize=(f.size*0.053)+'px';
+    td.style.fontWeight=f.weight;
+    td.style.fontStyle=f.italic?'italic':'normal';
+    td.style.color=f.color;
+    td.style.lineHeight=f.lineHeight;
+    td.style.textAlign=f.align;
+    td.style.textShadow=shadowCSS;
+    td.style.whiteSpace='pre-line';
+    td.style.wordBreak='break-word';
+    td.textContent=text;
+    thumb.appendChild(td);
+    if(f.watermark&&state.currentSong){
+      const wm=document.createElement('div');
+      wm.style.cssText='position:absolute;bottom:4px;right:6px;font-size:0.52rem;color:rgba(255,255,255,0.4);font-family:"Josefin Sans",sans-serif;letter-spacing:0.04em;';
+      wm.textContent=state.currentSong.title;thumb.appendChild(wm);
+    }
+    const num=document.createElement('div');num.className='slide-number';num.textContent=(i+1)+'/'+slides.length;thumb.appendChild(num);
+    const dh=document.createElement('div');dh.className='slide-drag-handle';dh.textContent='⠿';dh.title='Arrastrar para reordenar';thumb.appendChild(dh);
+    thumb.addEventListener('dragstart',e=>{state.dragSrcIndex=i;e.dataTransfer.effectAllowed='move';thumb.style.opacity='0.5';});
+    thumb.addEventListener('dragend',()=>{thumb.style.opacity='1';});
+    thumb.addEventListener('dragover',e=>{e.preventDefault();thumb.style.outline='2px solid var(--accent-purple)';});
+    thumb.addEventListener('dragleave',()=>{thumb.style.outline='';});
+    thumb.addEventListener('drop',e=>{
+      e.preventDefault();thumb.style.outline='';
+      if(state.dragSrcIndex!==null&&state.dragSrcIndex!==i){
+        const ta=document.getElementById('song-editor');
+        const blocks=ta.value.split(/\n[ \t]*\n/).map(b=>b.trim()).filter(b=>b.length>0);
+        const moved=blocks.splice(state.dragSrcIndex,1)[0];
+        blocks.splice(i,0,moved);
+        ta.value=blocks.join('\n\n');renderSlides();toast('Diapositiva reordenada ✦');
+      }state.dragSrcIndex=null;
+    });
+    thumb.addEventListener('click',()=>openPresentation(i));
+    container.appendChild(thumb);
+  });
+  updateActiveBgThumb();
+}
+
+function updateActiveBgThumb(){
+  const el=document.getElementById('active-bg-thumb');
+  const bg=state.backgrounds.find(b=>b.id===state.activeBgId);
+  el.innerHTML=bg?`<img src="${bg.dataUrl}" style="width:100%;height:100%;object-fit:cover;">`:'Sin fondo';
+}
+
+// ══ PRESENTATION ══
+function openPresentation(startIdx) {
+  startIdx = typeof startIdx === 'number' ? startIdx : 0;
+  const slides=getSlides();
+  if(!slides.length){toast('Escribe la letra primero');return;}
+  const activeBg=state.backgrounds.find(b=>b.id===state.activeBgId);
+  const f=state.format;
+  const shadowRgb=hexToRgb(f.shadowColor);
+  const shadowA=(f.shadowOpacity/100).toFixed(2);
+  const shadowCSS_exp=shadowRgb?`${f.shadowOffset}px ${f.shadowOffset}px ${f.shadowBlur}px rgba(${shadowRgb},${shadowA}),0 0 ${f.shadowBlur*1.5}px rgba(${shadowRgb},${(shadowA*0.4).toFixed(2)})`:'none';
+  const bgUrl=activeBg?activeBg.dataUrl:'';
+  const songTitle=state.currentSong?state.currentSong.title:'';
+  const ovRgb=hexToRgb(f.overlayColor);
+  const ovStyle=f.overlayIntensity>0&&ovRgb?`rgba(${ovRgb},${f.overlayIntensity/100})`:'transparent';
+  const html=`<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"><title>WorshipSlides — Presentación</title>
+<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.font)}:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#000;overflow:hidden;cursor:none;}
+#bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity 0.4s;}
+#ov{position:fixed;inset:0;background:${ovStyle};}
+#slide{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+#txt{position:relative;z-index:10;font-family:'${f.font}',serif;font-size:${f.size}px;font-weight:${f.weight};font-style:${f.italic?'italic':'normal'};color:${f.color};line-height:${f.lineHeight};text-align:${f.align};text-shadow:${shadowCSS_exp};white-space:pre-line;padding:${f.padding}px;max-width:100%;word-break:break-word;animation:fi 0.4s ease;}
+#counter{position:fixed;top:18px;left:22px;background:rgba(0,0,0,0.65);color:white;padding:5px 14px;border-radius:99px;font-size:0.85rem;font-family:sans-serif;z-index:20;letter-spacing:0.05em;}
+#hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.5);color:rgba(255,255,255,0.45);padding:4px 15px;border-radius:99px;font-size:0.73rem;font-family:sans-serif;z-index:20;}
+${f.watermark&&songTitle?`#wm{position:fixed;bottom:18px;right:24px;font-size:0.95rem;color:rgba(255,255,255,0.38);font-family:sans-serif;z-index:20;letter-spacing:0.06em;}`:''}
+@keyframes fi{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style></head><body>
+<div id="bg" style="${bgUrl?`background-image:url('${bgUrl}');opacity:${f.bgOpacity/100}`:'background:#0a0015'}"></div>
+<div id="ov"></div>
+<div id="slide"><div id="txt"></div></div>
+<div id="counter"></div>
+${f.watermark&&songTitle?`<div id="wm">${songTitle}</div>`:''}
+<div id="hint">← → Navegar &nbsp;|&nbsp; ESC Cerrar &nbsp;|&nbsp; Clic izq/der</div>
+<script>
+const slides=${JSON.stringify(slides)};
+let cur=${startIdx};
+const txt=document.getElementById('txt');
+const ctr=document.getElementById('counter');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));txt.style.animation='none';void txt.offsetWidth;txt.style.animation='fi 0.4s ease';txt.textContent=slides[cur];ctr.textContent=(cur+1)+' / '+slides.length;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')show(cur+1);else if(e.key==='ArrowLeft'||e.key==='ArrowUp')show(cur-1);else if(e.key==='Escape')window.close();});
+document.addEventListener('click',e=>{e.clientX>window.innerWidth/2?show(cur+1):show(cur-1);});
+show(cur);
+<\/script></body></html>`;
+  const win=window.open('','ws_pres','width=1280,height=720,menubar=no,toolbar=no,location=no,status=no');
+  if(win){win.document.write(html);win.document.close();}
+  else toast('Permite ventanas emergentes para presentar');
+}
+
+// ══ SONGS ══
+function openSaveModal(){
+  document.getElementById('save-title').value=state.currentSong?state.currentSong.title:'';
+  openModal('save-modal');setTimeout(()=>document.getElementById('save-title').focus(),150);
+}
+function saveSong(){
+  const title=document.getElementById('save-title').value.trim();
+  const text=document.getElementById('song-editor').value.trim();
+  if(!title){toast('Escribe un título');return;}
+  if(!text){toast('La letra está vacía');return;}
+  if(state.currentSong){
+    const idx=state.songs.findIndex(s=>s.id===state.currentSong.id);
+    if(idx>=0){state.songs[idx].title=title;state.songs[idx].text=text;state.songs[idx].updatedAt=Date.now();}
+    else state.songs.unshift({id:state.currentSong.id,title,text,createdAt:Date.now(),updatedAt:Date.now()});
+    state.currentSong={id:state.currentSong.id,title,text};
+  } else {
+    const id='song_'+Date.now();
+    state.songs.unshift({id,title,text,createdAt:Date.now(),updatedAt:Date.now()});
+    state.currentSong={id,title,text};
+  }
+  document.getElementById('active-song-display').textContent=title;
+  document.getElementById('active-song-display').style.color='var(--accent-gold)';
+  save();closeModal('save-modal');toast('Guardada: '+title+' ✦');
+}
+function loadSong(id){
+  const s=state.songs.find(s=>s.id===id);if(!s)return;
+  state.currentSong={id:s.id,title:s.title,text:s.text};
+  document.getElementById('song-editor').value=s.text;
+  document.getElementById('active-song-display').textContent=s.title;
+  document.getElementById('active-song-display').style.color='var(--accent-gold)';
+  renderSlides();switchView('editor');toast('Cargada: '+s.title);
+}
+function deleteSong(id,ev){
+  if(ev)ev.stopPropagation();
+  const s=state.songs.find(s=>s.id===id);
+  if(!confirm('¿Eliminar "'+s.title+'"?'))return;
+  state.songs=state.songs.filter(s=>s.id!==id);
+  if(state.currentSong&&state.currentSong.id===id){state.currentSong=null;document.getElementById('song-editor').value='';document.getElementById('active-song-display').textContent='Sin canción';document.getElementById('active-song-display').style.color='var(--text-muted)';renderSlides();}
+  save();renderLibrary();toast('Canción eliminada');
+}
+function editSong(id,ev){if(ev)ev.stopPropagation();loadSong(id);}
+
+// ══ LIBRARY ══
+function renderLibrary(filter){
+  filter=filter||'';
+  const grid=document.getElementById('library-grid');
+  const empty=document.getElementById('library-empty');
+  const countEl=document.getElementById('library-count');
+  const filtered=state.songs.filter(s=>!filter||s.title.toLowerCase().includes(filter.toLowerCase())||s.text.toLowerCase().includes(filter.toLowerCase()));
+  countEl.textContent=filtered.length+' canción'+(filtered.length!==1?'es':'');
+  if(!filtered.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';grid.innerHTML='';
+  filtered.forEach(song=>{
+    const card=document.createElement('div');card.className='song-card fade-in';card.onclick=()=>loadSong(song.id);
+    const preview=song.text.split('\n').slice(0,3).join('\n');
+    const date=new Date(song.createdAt||Date.now()).toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+    const diaps=song.text.split(/\n[ \t]*\n/).filter(b=>b.trim()).length;
+    card.innerHTML=`
+      <div class="song-card-title">🎵 ${esc(song.title)}</div>
+      <div class="song-card-preview">${esc(preview)}</div>
+      <div class="song-card-footer">
+        <span class="chip">${diaps} diapositiva${diaps!==1?'s':''}</span>
+        <span class="chip gold">${date}</span>
+      </div>
+      <div class="song-card-actions">
+        <button class="btn btn-sm btn-ghost btn-icon" onclick="editSong('${song.id}',event)" title="Editar">✏️</button>
+        <button class="btn btn-sm btn-rose btn-icon" onclick="deleteSong('${song.id}',event)" title="Eliminar">🗑️</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+function filterLibrary(v){renderLibrary(v);}
+
+// ══ BACKGROUNDS ══
+let bgFilterMode='all';let pendingTagBgId=null;
+function filterBgs(mode,btn){
+  bgFilterMode=mode;
+  document.querySelectorAll('.section-tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');renderBgs();
+}
+function renderBgs(){
+  const grid=document.getElementById('bg-grid-container');
+  const empty=document.getElementById('bg-empty');
+  let list=bgFilterMode==='fav'?state.backgrounds.filter(b=>b.fav):state.backgrounds;
+  if(!list.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';grid.innerHTML='';
+  list.forEach(bg=>{
+    const div=document.createElement('div');
+    div.className='bg-thumb'+(bg.id===state.activeBgId?' active-bg':'');
+    div.title=(bg.tag||bg.name)+' (doble clic para etiquetar)';
+    div.innerHTML=`<img src="${bg.dataUrl}" loading="lazy">
+      <button class="fav-btn ${bg.fav?'active':''}" onclick="toggleFav('${bg.id}',event)" title="Favorito">⭐</button>
+      <button class="del-btn" onclick="deleteBg('${bg.id}',event)" title="Eliminar">✕</button>
+      ${bg.tag?`<div class="bg-tag">${esc(bg.tag)}</div>`:''}`;
+    div.addEventListener('click',()=>selectBg(bg.id));
+    div.addEventListener('dblclick',e=>{e.stopPropagation();openTagModal(bg.id);});
+    grid.appendChild(div);
+  });
+}
+function uploadBgs(input){
+  Array.from(input.files).forEach(file=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const id='bg_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      state.backgrounds.push({id,name:file.name,dataUrl:e.target.result,fav:false,tag:''});
+      save();renderBgs();if(!state.activeBgId){state.activeBgId=id;save();renderSlides();}
+    };r.readAsDataURL(file);
+  });input.value='';
+}
+function dropBgs(ev){
+  ev.preventDefault();document.getElementById('bg-drop-zone').classList.remove('drag-over');
+  Array.from(ev.dataTransfer.files).filter(f=>f.type.startsWith('image/')).forEach(file=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const id='bg_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      state.backgrounds.push({id,name:file.name,dataUrl:e.target.result,fav:false,tag:''});
+      save();renderBgs();if(!state.activeBgId){state.activeBgId=id;save();renderSlides();}
+    };r.readAsDataURL(file);
+  });
+}
+function selectBg(id){
+  state.activeBgId=state.activeBgId===id?null:id;
+  save();renderBgs();renderSlides();
+  toast(state.activeBgId?'Fondo seleccionado ✦':'Fondo deseleccionado');
+}
+function toggleFav(id,ev){
+  ev.stopPropagation();
+  const bg=state.backgrounds.find(b=>b.id===id);
+  if(bg){bg.fav=!bg.fav;save();renderBgs();}
+}
+function deleteBg(id,ev){
+  ev.stopPropagation();if(!confirm('¿Eliminar este fondo?'))return;
+  if(state.activeBgId===id)state.activeBgId=null;
+  state.backgrounds=state.backgrounds.filter(b=>b.id!==id);
+  try{localStorage.removeItem('ws_bg_'+id);}catch(e){}
+  save();renderBgs();renderSlides();
+}
+function openTagModal(id){
+  pendingTagBgId=id;
+  const bg=state.backgrounds.find(b=>b.id===id);
+  document.getElementById('tag-input').value=bg?bg.tag||'':'';
+  openModal('tag-modal');setTimeout(()=>document.getElementById('tag-input').focus(),150);
+}
+function confirmTag(){
+  if(!pendingTagBgId)return;
+  const bg=state.backgrounds.find(b=>b.id===pendingTagBgId);
+  if(bg){bg.tag=document.getElementById('tag-input').value.trim();save();renderBgs();}
+  closeModal('tag-modal');pendingTagBgId=null;
+}
+
+// ══ PRESETS ══
+function saveCurrentPreset(){document.getElementById('preset-name-input').value='';openModal('preset-modal');setTimeout(()=>document.getElementById('preset-name-input').focus(),150);}
+function confirmSavePreset(){
+  const name=document.getElementById('preset-name-input').value.trim();
+  if(!name){toast('Escribe un nombre');return;}
+  state.presets.push({id:'preset_'+Date.now(),name,...state.format});
+  save();renderPresets();closeModal('preset-modal');toast('Preset guardado: '+name+' ⚡');
+}
+function applyPreset(id){
+  const p=state.presets.find(pr=>pr.id===id);if(!p)return;
+  const {id:_id,name,...fmt}=p;
+  state.format={...state.format,...fmt};
+  loadFormatToUI();renderSlides();save();toast('Preset aplicado: '+name);
+}
+function deletePreset(id,ev){
+  if(ev)ev.stopPropagation();
+  state.presets=state.presets.filter(p=>p.id!==id);save();renderPresets();
+}
+function renderPresets(){
+  const list=document.getElementById('presets-list');
+  const empty=document.getElementById('presets-empty');
+  if(!state.presets.length){list.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';list.innerHTML='';
+  state.presets.forEach(p=>{
+    const div=document.createElement('div');div.className='preset-item';div.onclick=()=>applyPreset(p.id);
+    div.innerHTML=`<div>
+      <div class="preset-name">⚡ ${esc(p.name)}</div>
+      <div class="preset-preview">${esc(p.font)} · ${p.size}px · ${p.weight==='700'?'Negrita':'Normal'} · Opac. ${p.bgOpacity}%</div>
+    </div>
+    <button class="btn btn-sm btn-rose btn-icon" onclick="deletePreset('${p.id}',event)" title="Eliminar">🗑️</button>`;
+    list.appendChild(div);
+  });
+}
+
+// ══ SEARCH ══
+function quickSearch(v){
+  const box=document.getElementById('quick-results');
+  if(!v.trim()){box.style.display='none';return;}
+  const results=state.songs.filter(s=>s.title.toLowerCase().includes(v.toLowerCase())||s.text.toLowerCase().includes(v.toLowerCase())).slice(0,6);
+  if(!results.length){box.style.display='none';return;}
+  box.style.display='block';
+  box.innerHTML=results.map(s=>`<div class="song-item" onclick="loadSong('${s.id}');document.getElementById('quick-search').value='';document.getElementById('quick-results').style.display='none';">
+    <div><div class="song-name">🎵 ${esc(s.title)}</div><div class="song-meta">${s.text.split(/\n[ \t]*\n/).filter(b=>b.trim()).length} diapositivas</div></div>
+  </div>`).join('');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.qr-wrap'))document.getElementById('quick-results').style.display='none';
+});
+
+// ══ EXPORT ══
+async function downloadAll(fmt){
+  const slides=getSlides();
+  if(!slides.length){toast('No hay diapositivas para exportar');return;}
+  toast('Generando imágenes… ⏳');
+  const activeBg=state.backgrounds.find(b=>b.id===state.activeBgId);
+  const canvas=document.getElementById('export-canvas');
+  const ctx=canvas.getContext('2d');
+  const W=1920,H=1080;
+  canvas.width=W;canvas.height=H;
+  const f=state.format;
+  let bgImg=null;
+  if(activeBg)bgImg=await loadImg(activeBg.dataUrl);
+  const shadowRgb=hexToRgb(f.shadowColor);
+  const shadowA=(f.shadowOpacity/100).toFixed(2);
+  const songTitle=state.currentSong?sanitizeFilename(state.currentSong.title):'slide';
+  let zip=typeof JSZip!=='undefined'?new JSZip():null;
+  for(let i=0;i<slides.length;i++){
+    ctx.clearRect(0,0,W,H);
+    if(bgImg){
+      ctx.save();ctx.globalAlpha=f.bgOpacity/100;
+      const sc=Math.max(W/bgImg.width,H/bgImg.height);
+      const sw=bgImg.width*sc,sh=bgImg.height*sc;
+      ctx.drawImage(bgImg,(W-sw)/2,(H-sh)/2,sw,sh);ctx.restore();
+    } else {
+      const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a0020');g.addColorStop(1,'#180040');
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    }
+    if(f.overlayIntensity>0){const rgb=hexToRgb(f.overlayColor);if(rgb){ctx.fillStyle=`rgba(${rgb},${f.overlayIntensity/100})`;ctx.fillRect(0,0,W,H);}}
+    const fontStr=`${f.italic?'italic ':''} ${f.weight} ${f.size}px '${f.font}', serif`;
+    ctx.font=fontStr;ctx.fillStyle=f.color;
+    ctx.textAlign=f.align==='left'?'left':f.align==='right'?'right':'center';
+    ctx.textBaseline='middle';
+    if(shadowRgb){ctx.shadowColor=`rgba(${shadowRgb},${shadowA})`;ctx.shadowBlur=f.shadowBlur;ctx.shadowOffsetX=f.shadowOffset;ctx.shadowOffsetY=f.shadowOffset;}
+    const lines=slides[i].split('\n');
+    const lh=f.size*f.lineHeight;
+    const totalH=lines.length*lh;
+    const startY=(H-totalH)/2+lh/2;
+    const xPos=f.align==='left'?f.padding:f.align==='right'?W-f.padding:W/2;
+    lines.forEach((line,li)=>ctx.fillText(line,xPos,startY+li*lh,W-f.padding*2));
+    ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+    if(f.watermark&&state.currentSong){ctx.font=`400 28px 'Josefin Sans',sans-serif`;ctx.fillStyle='rgba(255,255,255,0.38)';ctx.textAlign='right';ctx.fillText(state.currentSong.title,W-40,H-36);}
+    const mime=fmt==='jpg'?'image/jpeg':'image/png';
+    const quality=fmt==='jpg'?0.94:1;
+    const dataUrl=canvas.toDataURL(mime,quality);
+    const filename=`${songTitle}_${String(i+1).padStart(2,'0')}.${fmt}`;
+    if(zip)zip.file(filename,dataUrl.split(',')[1],{base64:true});
+    else{downloadDataUrl(dataUrl,filename);await sleep(80);}
+  }
+  if(zip){const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);downloadDataUrl(url,`${songTitle}_diapositivas.zip`);URL.revokeObjectURL(url);}
+  toast(`${slides.length} imagen${slides.length!==1?'es':''} exportada${slides.length!==1?'s':''} en ${fmt.toUpperCase()} ✦`);
+}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+function downloadDataUrl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>document.body.removeChild(a),100);}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function sanitizeFilename(n){return n.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s_-]/g,'').replace(/\s+/g,'_').substring(0,60)||'cancion';}
+
+// ══ MODALS ══
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>closeModal(m.id));});
+
+// ══ TOAST ══
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ══ UTILS ══
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ══ JSZIP ══
+(function(){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';document.head.appendChild(s);})();
+
+// ══ INIT ══
+load();
+loadFormatToUI();
+
+// Demo
+if(!state.songs.length&&!document.getElementById('song-editor').value){
+  document.getElementById('song-editor').value='Santo, Santo, Santo\nEs el Señor Dios Todopoderoso\nEl que era, el que es\nY el que ha de venir\n\nDigno es el Señor\nDe recibir la gloria\nEl honor y el poder\nPorque Él creó todas las cosas\n\nAlegría, alegría\nCanten los cielos\nAlabanzas sin cesar\nA nuestro Rey eterno';
+}
+renderSlides();
+renderLibrary();
+renderBgs();
+renderPresets();
+setTimeout(()=>toast('¡Bienvenido a WorshipSlides! ✦ 🎶'),600);
+</script>
+</body>
+</html>
